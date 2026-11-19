@@ -56,7 +56,7 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 
 - Prototipo en Figma:(https://www.figma.com/design/QhTeFKiblhf06GUTGNbjHL/PetCare---Heidy-Laura?node-id=1-5&t=gaxLHefcfKA6L39Q-1)
 - Tablero Jira (Scrum): https://hvcardenas2005.atlassian.net/jira/software/projects/PC2/boards/1
-- Documento de la entrega (WORD): https://docs.google.com/document/d/17bmuvkWVXTvE_8_vr27E5bhKP8A0ipei0xTPjZt0QZU/edit?usp=sharing
+- 
 ## Entrega 3 – MVP (proyección)
 
 - Cliente: HTML, CSS y JavaScript.
@@ -64,13 +64,29 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 - Base de datos: MySQL.
 - Historias: HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
 
-### Arquitectura y Estructura del Código (Proyección para la Entrega 3)
+## Entrega 3 – MVP (proyección)
 
-Aunque la codificación del MVP (HTML, CSS y JS) está planificada para el tercer corte, el equipo ya definió la arquitectura y organización de los archivos del sistema para facilitar su desarrollo:
+- Cliente: HTML, CSS y JavaScript.
+- Servidor: Node.js con Express.
+- Base de datos: MySQL.
+- Historias: HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
 
+## Entrega 3 – MVP (proyección)
+
+- **Entorno de desarrollo:** Visual Studio Code (VS Code)
+- **Cliente:** HTML, CSS y JavaScript nativo.
+- **Servidor:** Node.js (con Express).
+- **Base de datos:** MySQL.
+- **Historias:** HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
+
+### Arquitectura y Estructura del Código (Proyección)
+
+Aunque la codificación del MVP está planificada para el tercer corte, el equipo ya definió la arquitectura y organización de los archivos del sistema para facilitar su desarrollo en Visual Studio Code:
+
+```text
 src/
 │
-├── frontend/                  # Cliente (Maquetación HTML/CSS/JS)
+├── frontend/                  # Cliente (Maquetación HTML/CSS/JS nativo)
 │   ├── assets/                # Imágenes, iconos SVG y tipografías del UI Kit
 │   ├── css/
 │   │   ├── main.css           # Estilos globales y variables de color (paleta)
@@ -84,35 +100,18 @@ src/
 │       ├── dashboard-owner.html # Panel del propietario (P4-P9)
 │       └── dashboard-provider.html # Panel del proveedor (P10-P12)
 │
-├── backend/                   # Servidor (Node.js + Express)
+├── backend/                   # Servidor en Node.js + Express (Desarrollado en VS Code)
+│   ├── server.js              # Punto de entrada del servidor
+│   ├── routes/                # Endpoints de la API REST
 │   ├── controllers/           # Lógica de negocio (reservas, usuarios)
 │   ├── models/                # Esquemas de base de datos (MySQL)
-│   └── routes/                # Endpoints de la API REST
+│   └── package.json           # Dependencias del proyecto (Node.js)
 │
-└── database/
-    └── schema.sql             # Script de creación de tablas (MySQL)
-
-## Estructura del Repositorio
-
-El proyecto está organizado de la siguiente manera, reflejando los entregables de la **Entrega 2** y preparando el terreno para el **MVP de la Entrega 3**:
-
-PetCare/
+├── database/
+│   └── schema.sql             # Script de creación de tablas (MySQL)
 │
-├── docs/                  # Documentación del proyecto
-│   ├── Entrega_2.pdf      # Documento consolidado (Normas APA)
-│   └── Pruebas_Usabilidad # Evidencias de pruebas y cuestionarios
-│
-├── design/                # Enlaces y recursos de diseño
-│   └── enlaces_figma.md   # Accesos al prototipo de alta fidelidad y UI Kit
-│
-├── src/                   # (Para la Entrega 3) Código fuente del MVP
-│   ├── assets/            # Imágenes, iconos y fuentes
-│   ├── css/               # Hojas de estilo (Maquetación futura)
-│   ├── js/                # Lógica de cliente (JavaScript)
-│   └── index.html         # Pantalla principal
-│
-├── README.md              # Este archivo
-└── .gitignore             # Archivos excluidos del control de versiones
+└── .vscode/                   # Configuración del entorno de desarrollo (opcional)
+    └── settings.json          # Reglas de formato y extensiones sugeridas
 
 ```
 ```
