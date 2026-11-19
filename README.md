@@ -56,7 +56,7 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 
 - Prototipo en Figma:(https://www.figma.com/design/QhTeFKiblhf06GUTGNbjHL/PetCare---Heidy-Laura?node-id=1-5&t=gaxLHefcfKA6L39Q-1)
 - Tablero Jira (Scrum): https://hvcardenas2005.atlassian.net/jira/software/projects/PC2/boards/1
-- 
+- Documento de la entrega (WORD): https://docs.google.com/document/d/17bmuvkWVXTvE_8_vr27E5bhKP8A0ipei0xTPjZt0QZU/edit?usp=sharing
 ## Entrega 3 – MVP (proyección)
 
 - Cliente: HTML, CSS y JavaScript.
@@ -64,7 +64,28 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 - Base de datos: MySQL.
 - Historias: HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
 
-## Estructura
+## Estructura del Repositorio
+
+El proyecto está organizado de la siguiente manera, reflejando los entregables de la **Entrega 2** y preparando el terreno para el **MVP de la Entrega 3**:
+
+```text
+PetCare/
+│
+├── docs/                  # Documentación del proyecto
+│   ├── Entrega_2.pdf      # Documento consolidado (Normas APA)
+│   └── Pruebas_Usabilidad # Evidencias de pruebas y cuestionarios
+│
+├── design/                # Enlaces y recursos de diseño
+│   └── enlaces_figma.md   # Accesos al prototipo de alta fidelidad y UI Kit
+│
+├── src/                   # (Para la Entrega 3) Código fuente del MVP
+│   ├── assets/            # Imágenes, iconos y fuentes
+│   ├── css/               # Hojas de estilo (Maquetación futura)
+│   ├── js/                # Lógica de cliente (JavaScript)
+│   └── index.html         # Pantalla principal
+│
+├── README.md              # Este archivo
+└── .gitignore             # Archivos excluidos del control de versiones
 
 ```
 ```
