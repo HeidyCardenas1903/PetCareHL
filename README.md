@@ -64,11 +64,38 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 - Base de datos: MySQL.
 - Historias: HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
 
+### Arquitectura y Estructura del Código (Proyección para la Entrega 3)
+
+Aunque la codificación del MVP (HTML, CSS y JS) está planificada para el tercer corte, el equipo ya definió la arquitectura y organización de los archivos del sistema para facilitar su desarrollo:
+
+src/
+│
+├── frontend/                  # Cliente (Maquetación HTML/CSS/JS)
+│   ├── assets/                # Imágenes, iconos SVG y tipografías del UI Kit
+│   ├── css/
+│   │   ├── main.css           # Estilos globales y variables de color (paleta)
+│   │   └── components.css     # Estilos de botones, tarjetas y formularios
+│   ├── js/
+│   │   ├── app.js             # Lógica general y navegación
+│   │   ├── auth.js            # Validación de Login y Registro (HU-01)
+│   │   └── bookings.js        # Lógica de reservas y agenda (HU-05 a HU-08)
+│   └── pages/
+│       ├── index.html         # Pantalla de inicio público (P1)
+│       ├── dashboard-owner.html # Panel del propietario (P4-P9)
+│       └── dashboard-provider.html # Panel del proveedor (P10-P12)
+│
+├── backend/                   # Servidor (Node.js + Express)
+│   ├── controllers/           # Lógica de negocio (reservas, usuarios)
+│   ├── models/                # Esquemas de base de datos (MySQL)
+│   └── routes/                # Endpoints de la API REST
+│
+└── database/
+    └── schema.sql             # Script de creación de tablas (MySQL)
+
 ## Estructura del Repositorio
 
 El proyecto está organizado de la siguiente manera, reflejando los entregables de la **Entrega 2** y preparando el terreno para el **MVP de la Entrega 3**:
 
-```text
 PetCare/
 │
 ├── docs/                  # Documentación del proyecto
