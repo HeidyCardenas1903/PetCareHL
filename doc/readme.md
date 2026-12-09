@@ -1,11 +1,7 @@
 # PetCare: documentación
 
 Aplicación académica de gestión de servicios y cuidados para mascotas, con dos perfiles
-(propietario y proveedor). React + TypeScript + Vite, con la arquitectura del repositorio
-`mini-crud-front` de la profesora.
-
-Diagrama original de la profesora:
-componente react → hook (administra estados, cargas y errores) → Service (peticiones HTTP: get, post, patch, put, delete) → backend.
+(propietario y proveedor). React + TypeScript + Vite
 
 ## Flujo de capas
 
@@ -23,11 +19,6 @@ COMPONENTE → HOOK → SERVICE → FUENTE DE DATOS (hoy localStorage, mañana H
 | Rutas | `src/App.tsx` | `react-router-dom`; `RutaProtegida` separa propietario y proveedor |
 | Estilos | `src/styles/` | `tokens.css` (paleta del prototipo) y `app.css` |
 | Pruebas | `*.test.ts(x)` junto a cada archivo y `src/test/` | Vitest + Testing Library |
-
-## Extensión respecto al repositorio de la profesora
-
-El repositorio de ejemplo solo mencionaba la capa Service en esta documentación; en el código, el hook
-hablaba directamente con `almacenamiento.ts`. Aquí se crea `src/services/` y esa capa existe de verdad.
 
 ## Conectar un backend
 
@@ -53,13 +44,3 @@ Contraseña de todas: `petcare12345`.
 - Otros: `hola@mimo.es`, `hola@elpatio.es`, `consulta@nidoanimal.es`.
 
 El pie de página tiene «Restablecer datos de demostración».
-
-## Decisiones sobre el prototipo (PDF)
-
-- Se corrigieron incoherencias: las fichas de Mimo y Nido mostraban los servicios de la clínica y una
-  solicitud tenía «3500 €» y no tenía fecha.
-- Las fechas de las solicitudes de demostración se calculan a partir de «hoy».
-- El PDF no tiene pantallas para registrar, editar o eliminar mascotas, ni para editar el perfil
-  profesional o los servicios; se diseñaron reutilizando los componentes del prototipo.
-- Seguridad: las contraseñas se guardan en claro en localStorage solo por ser una demostración.
-  No hay servidor ni cobros reales.
