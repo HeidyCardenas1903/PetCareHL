@@ -4,8 +4,8 @@
  */
 :root {
   /* Color */
-  --color-primario: #5da47d; /* verde: botones y menú activo */
-  --color-primario-hover: #4a8f69;
+--color-primario: #427e5b; 
+--color-primario-hover: #356a4a; 
   --color-primario-suave: #e6f2ec;
   --color-acento: #b29fda; /* lila: marcos y detalles */
   --color-acento-suave: #e6e0f7;

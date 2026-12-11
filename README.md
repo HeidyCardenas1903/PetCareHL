@@ -9,24 +9,22 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 
 ## Equipo
 
-| Integrante | Responsabilidad |
-|---|---|
-| Heidy Viviana Cárdenas Soler | Diseño visual, UI kit, wireframes, prototipos de baja y alta fidelidad, navegación en Figma |
-| Laura Valentina Ñustes Contento | Pruebas de usabilidad y accesibilidad, documentación, normas APA y entrega |
+| Integrante | Responsabilidad | Rama |
+|---|---|---|
+| Heidy Viviana Cárdenas Soler | Diseño visual, UI kit, wireframes, prototipos de baja y alta fidelidad, navegación en Figma | `dev-heidy` |
+| Laura Valentina Ñustes Contento | Desarrollo del MVP en React, pruebas de usabilidad y accesibilidad, pruebas unitarias y de componentes, despliegue, documentación y entrega | `dev-laura` |
 
 ## Gestión del proyecto
-
-- Tablero Jira (Scrum): https://hvcardenas2005.atlassian.net/jira/software/projects/PC2/boards/1
 
 | Sprint | Fechas (2026) | Objetivo | Estado |
 |---|---|---|---|
 | Sprint 0 | 21 sep – 4 oct | Comprender el problema y a los usuarios (empatizar, definir, idear) | Cerrado |
 | Sprint 1 | 5 – 18 oct | UX, planificación, ERS y entrega de la Actividad 1 (5.0/5.0) | Cerrado |
 | Sprint 2 | 19 oct – 1 nov | Arquitectura de información, principios de diseño, layouts y protocolo de pruebas | Cerrado |
-| Sprint 3 | 2 – 15 nov | Entrega 2 (8 nov): prototipo en Figma, UI kit y pruebas de usabilidad | En curso |
-| Backlog | — | Entrega 3: MVP codificado (HU-01 a HU-08) | Por hacer |
+| Sprint 3 | 2 – 15 nov | Entrega 2: prototipo en Figma, UI kit y pruebas de usabilidad | Cerrado |
+| Entrega 3 | — | MVP codificado (HU-01 a HU-08), pruebas y despliegue | Completado |
 
-## Prototipo del proyecto (8 de noviembre de 2026)
+## Entrega 2: prototipo
 
 1. **Arquitectura de la información:** inventario de contenidos, mapa del sitio, rutas por rol y nomenclatura.
 2. **Principios de diseño:** heurísticas de Nielsen, WCAG 2.1 nivel AA, jerarquía visual.
@@ -52,66 +50,120 @@ Docente: Tatiana Lizbeth Cabrera Vargas.
 | P11 | Agenda de solicitudes recibidas | Proveedor | HU-06 |
 | P12 | Confirmar o rechazar una solicitud | Proveedor | HU-07 |
 
-### Enlaces
+## Entrega 3: MVP
 
-- Prototipo en Figma:(https://www.figma.com/design/QhTeFKiblhf06GUTGNbjHL/PetCare---Heidy-Laura?node-id=1-5&t=gaxLHefcfKA6L39Q-1)
-- Tablero Jira (Scrum): https://hvcardenas2005.atlassian.net/jira/software/projects/PC2/boards/1
-- 
-## Entrega 3 – MVP (proyección)
+Aplicación de una sola página (SPA) con dos perfiles: **propietario** y **proveedor**.
 
-- Cliente: HTML, CSS y JavaScript.
-- Servidor: Node.js con Express.
-- Base de datos: MySQL.
-- Historias: HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
+### Tecnologías
 
-## Entrega 3 – MVP (proyección)
+| Área | Herramienta |
+|---|---|
+| Lenguaje | TypeScript |
+| Interfaz | React 19 |
+| Empaquetador | Vite |
+| Rutas | React Router |
+| Tipografía | Poppins (`@fontsource/poppins`) |
+| Pruebas | Vitest + Testing Library (jsdom) |
+| Análisis estático | oxlint |
+| Despliegue | Vercel |
+| Entorno de desarrollo | Visual Studio Code |
 
-- Cliente: HTML, CSS y JavaScript.
-- Servidor: Node.js con Express.
-- Base de datos: MySQL.
-- Historias: HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
+> Los datos se guardan en el `localStorage` del navegador (sin servidor ni base de datos).
+> La arquitectura queda lista para conectar un backend: solo cambia la capa de servicios.
 
-## Entrega 3 – MVP (proyección)
+### Funcionalidades por historia de usuario
 
-- **Entorno de desarrollo:** Visual Studio Code (VS Code)
-- **Cliente:** HTML, CSS y JavaScript nativo.
-- **Servidor:** Node.js (con Express).
-- **Base de datos:** MySQL.
-- **Historias:** HU-01 a HU-08 (ver Jira, épica "Entrega 3 – MVP codificado").
+| Historia | Funcionalidad |
+|---|---|
+| HU-01 | Registro, inicio de sesión y recuperación de contraseña por rol |
+| HU-02 | Publicación y edición de servicios (borrador o publicado) |
+| HU-03 | Catálogo de proveedores con filtro por especie |
+| HU-04 | Ficha de detalle del proveedor y sus servicios |
+| HU-05 | Solicitud de reserva (calendario, horario y mascota) |
+| HU-06 | Agenda del proveedor (lista, semanal y confirmadas) |
+| HU-07 | Confirmar o rechazar una solicitud (el rechazo exige motivo) |
+| HU-08 | Seguimiento del estado de las solicitudes del propietario |
 
-### Arquitectura y Estructura del Código (Proyección)
+### Reglas de negocio
 
-Aunque la codificación del MVP está planificada para el tercer corte, el equipo ya definió la arquitectura y organización de los archivos del sistema para facilitar su desarrollo en Visual Studio Code:
+- Una solicitud nace *Pendiente* y no bloquea el horario.
+- Al confirmar, la franja queda bloqueada para todo el proveedor.
+- Al rechazar es obligatorio un motivo y la franja vuelve a quedar libre.
+- Una mascota o un servicio con reservas pendientes o confirmadas no se puede eliminar.
+- Un borrador solo exige nombre; para publicar hacen falta precio, especies, días y horario.
+- Los borradores no aparecen en el catálogo público.
+
+### Arquitectura
 
 ```text
-src/
-│
-├── frontend/                  # Cliente (Maquetación HTML/CSS/JS nativo)
-│   ├── assets/                # Imágenes, iconos SVG y tipografías del UI Kit
-│   ├── css/
-│   │   ├── main.css           # Estilos globales y variables de color (paleta)
-│   │   └── components.css     # Estilos de botones, tarjetas y formularios
-│   ├── js/
-│   │   ├── app.js             # Lógica general y navegación
-│   │   ├── auth.js            # Validación de Login y Registro (HU-01)
-│   │   └── bookings.js        # Lógica de reservas y agenda (HU-05 a HU-08)
-│   └── pages/
-│       ├── index.html         # Pantalla de inicio público (P1)
-│       ├── dashboard-owner.html # Panel del propietario (P4-P9)
-│       └── dashboard-provider.html # Panel del proveedor (P10-P12)
-│
-├── backend/                   # Servidor en Node.js + Express (Desarrollado en VS Code)
-│   ├── server.js              # Punto de entrada del servidor
-│   ├── routes/                # Endpoints de la API REST
-│   ├── controllers/           # Lógica de negocio (reservas, usuarios)
-│   ├── models/                # Esquemas de base de datos (MySQL)
-│   └── package.json           # Dependencias del proyecto (Node.js)
-│
-├── database/
-│   └── schema.sql             # Script de creación de tablas (MySQL)
-│
-└── .vscode/                   # Configuración del entorno de desarrollo (opcional)
-    └── settings.json          # Reglas de formato y extensiones sugeridas
+COMPONENTE → HOOK → SERVICE → FUENTE DE DATOS (hoy localStorage, mañana HTTP)
+```
 
+```text
+.
+├── doc/                     # Documentación técnica e informe de cobertura
+├── public/img/              # Logo e imágenes de los proveedores
+├── src/
+│   ├── components/          # Componentes por área (auth, catalogo, reservas, proveedor, propietario, comunes, layout)
+│   ├── pages/               # Pantallas que unen hooks con componentes
+│   ├── hooks/               # Estados de carga/error y operaciones (useRecurso, useAuth, useAgenda...)
+│   ├── services/            # Reglas de negocio y acceso a datos (async)
+│   ├── types/               # Interfaces: Usuario, Mascota, Proveedor, Servicio, Reserva
+│   ├── data/                # Datos de demostración
+│   ├── styles/              # tokens.css (paleta del UI kit) y app.css
+│   ├── test/                # Configuración y utilidades de pruebas
+│   ├── App.tsx              # Mapa de rutas (públicas, propietario, proveedor)
+│   └── main.tsx             # Punto de entrada
+├── index.html
+├── vercel.json              # Configuración del despliegue en Vercel
+├── vite.config.ts           # Vite + Vitest + umbrales de cobertura
+└── package.json
 ```
+
+## Cómo ejecutar el proyecto
+
+Requisitos: Node.js 20 o superior.
+
+```bash
+npm install        # instala dependencias
+npm run dev        # servidor de desarrollo (http://localhost:5173)
+npm run build      # compila para producción en dist/
+npm run preview    # sirve la compilación localmente
+npm run lint       # análisis estático
 ```
+
+### Cuentas de demostración
+
+Contraseña de todas: `petcare12345`.
+
+| Rol | Correo |
+|---|---|
+| Propietario | `ana.garcia@correo.es` |
+| Proveedor | `agenda@olmo.es` |
+
+El pie de página incluye «Restablecer datos de demostración».
+
+## Pruebas
+
+```bash
+npm test                  # modo interactivo
+npm run test:run          # una sola ejecución
+npm run test:coverage     # con informe de cobertura
+```
+
+- **Unitarias:** servicios, hooks y almacenamiento.
+- **De componentes:** formularios, tarjetas, calendario, modales y páginas (Testing Library).
+- **Cobertura:** umbral mínimo de 85 % por archivo; resultado global cercano al 99 % (ver [`doc/informe-cobertura.md`](doc/informe-cobertura.md)).
+- **Usabilidad:** tareas T1–T4 con el prototipo (métricas de éxito, tiempo, errores y SUS).
+
+## Despliegue en Vercel
+
+1. Importar el repositorio en [vercel.com](https://vercel.com) (el *framework preset* se detecta como Vite).
+2. Comando de build: `npm run build`. Carpeta de salida: `dist`.
+3. `vercel.json` redirige todas las rutas a `index.html`, necesario para que React Router funcione al recargar la página o abrir un enlace directo (por ejemplo `/servicios`).
+
+## Flujo de trabajo en Git
+
+- `main`: versión estable y entregable.
+- `dev-heidy` y `dev-laura`: una rama por integrante.
+- Los cambios se integran a `main` mediante Pull Request.
