@@ -4,6 +4,8 @@ import type { Proveedor } from '../types/proveedor'
 import { validarRegistro } from '../utils/validacionesDominio'
 import { ErrorServicio, lanzarSiHayErrores } from './errores'
 import { repositorio } from './repositorio'
+import { CUENTA_DEMO } from '../data/usuariosIniciales'
+import { crearCredencial, verificarContrasena } from '../utils/cifrado'
 
 const normalizar = (correo: string) => correo.trim().toLowerCase()
 
@@ -33,7 +35,7 @@ export async function registrar(datos: DatosRegistro): Promise<Usuario> {
     rol: datos.rol,
     nombre: datos.nombre.trim(),
     correo: datos.correo.trim(),
-    contrasena: datos.contrasena,
+    credencial: await crearCredencial(datos.contrasena),
   }
 
   if (datos.rol === 'proveedor') {
@@ -65,13 +67,21 @@ export async function registrar(datos: DatosRegistro): Promise<Usuario> {
 
 export async function iniciarSesion(correo: string, contrasena: string, rol: Rol): Promise<Usuario> {
   const usuario = repositorio.usuarios().find((u) => normalizar(u.correo) === normalizar(correo))
-  if (!usuario || usuario.contrasena !== contrasena) {
+  if (!usuario || !(await verificarContrasena(contrasena, usuario.credencial))) {
     throw new ErrorServicio('CREDENCIALES', 'El correo o la contraseña no son correctos.')
   }
   if (usuario.rol !== rol) {
     const cuenta = usuario.rol === 'propietario' ? 'de propietario' : 'profesional'
     throw new ErrorServicio('ROL_INCORRECTO', `Esta cuenta es ${cuenta}. Cambia el tipo de acceso.`)
   }
+  repositorio.guardarIdSesion(usuario.id)
+  return usuario
+}
+
+/** Acceso de demostración: entra con la cuenta de ejemplo de cada perfil, sin contraseña. */
+export async function iniciarDemostracion(rol: Rol): Promise<Usuario> {
+  const usuario = repositorio.usuarios().find((u) => u.id === CUENTA_DEMO[rol])
+  if (!usuario) throw new ErrorServicio('SIN_CUENTA', 'La cuenta de demostración no está disponible. Restablece los datos de demostración.')
   repositorio.guardarIdSesion(usuario.id)
   return usuario
 }
