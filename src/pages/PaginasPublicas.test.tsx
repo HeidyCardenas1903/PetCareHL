@@ -1,10 +1,9 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { CONTRASENA_DEMO } from '../data/usuariosIniciales'
 import { proveedoresIniciales } from '../data/proveedoresIniciales'
 import { repositorio } from '../services/repositorio'
-import { iniciarSesionDemo, renderApp } from '../test/utilidades'
+import { iniciarSesionDemo, renderApp, CLAVE_PRUEBA, darContrasenaACuentasDemo } from '../test/utilidades'
 
 describe('AyudaPage', () => {
   it('ofrece las tareas de propietarios y proveedores', () => {
@@ -91,8 +90,9 @@ describe('FichaProveedorPage', () => {
 
 describe('LoginPage', () => {
   async function entrar(correo: string) {
+    await darContrasenaACuentasDemo()
     await userEvent.type(screen.getByLabelText('Correo'), correo)
-    await userEvent.type(screen.getByLabelText('Contraseña'), CONTRASENA_DEMO)
+    await userEvent.type(screen.getByLabelText('Contraseña'), CLAVE_PRUEBA)
     await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
   }
 
@@ -114,6 +114,26 @@ describe('LoginPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Soy Propietario' }))
     await entrar('ana.garcia@correo.es')
     expect(await screen.findByRole('heading', { name: 'Perfil de propietario' })).toBeInTheDocument()
+  })
+
+  it('no muestra contraseñas y ofrece el acceso de demostración como propietaria', async () => {
+    renderApp('/login')
+    expect(document.body.textContent).not.toMatch(/contraseña:/i)
+    await userEvent.click(screen.getByRole('button', { name: 'Probar como propietaria' }))
+    expect(await screen.findByRole('heading', { name: 'Perfil de propietario' })).toBeInTheDocument()
+  })
+
+  it('el acceso de demostración como proveedor abre la agenda', async () => {
+    renderApp('/login')
+    await userEvent.click(screen.getByRole('button', { name: 'Probar como proveedor' }))
+    expect(await screen.findByRole('heading', { name: 'Tu agenda, en orden' })).toBeInTheDocument()
+  })
+
+  it('si la cuenta de demostración no existe, lo explica', async () => {
+    repositorio.guardarUsuarios([])
+    renderApp('/login')
+    await userEvent.click(screen.getByRole('button', { name: 'Probar como propietaria' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('La cuenta de demostración no está disponible')
   })
 
   it('una persona con sesión iniciada no ve el login', () => {
