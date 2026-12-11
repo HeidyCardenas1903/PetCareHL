@@ -186,7 +186,7 @@ describe('CuentaPage (proveedor)', () => {
     iniciarSesionDemo('u-olmo')
     renderApp('/proveedor/cuenta')
     expect(screen.getByRole('heading', { name: 'Mi cuenta profesional' })).toBeInTheDocument()
-    expect(screen.getByText('Proveedor')).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByText('Proveedor')).toBeInTheDocument()
     expect(screen.getByText('agenda@olmo.es')).toBeInTheDocument()
     expect(principal().getByRole('link', { name: 'Mi agenda' })).toBeInTheDocument()
     expect(principal().getByRole('link', { name: 'Mi catálogo' })).toBeInTheDocument()
@@ -197,7 +197,7 @@ describe('CuentaPage (proveedor)', () => {
     iniciarSesionDemo('u-olmo')
     renderApp('/proveedor/cuenta')
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
-    expect(await screen.findByRole('heading', { name: 'Elige cómo continuar' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /El punto de encuentro/ })).toBeInTheDocument()
   })
 })
 
@@ -319,7 +319,7 @@ describe('PerfilProveedorPage', () => {
     iniciarSesionDemo('u-olmo')
     renderApp('/proveedor/perfil')
     await userEvent.click(await screen.findByRole('button', { name: 'Cerrar sesión' }))
-    expect(await screen.findByRole('heading', { name: 'Elige cómo continuar' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /El punto de encuentro/ })).toBeInTheDocument()
   })
 
   it('si el perfil profesional no existe lo indica', async () => {

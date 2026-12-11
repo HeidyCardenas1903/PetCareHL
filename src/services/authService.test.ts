@@ -1,24 +1,28 @@
-import { describe, expect, it } from 'vitest'
-import { CONTRASENA_DEMO } from '../data/usuariosIniciales'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { CLAVE_PRUEBA, darContrasenaACuentasDemo } from '../test/utilidades'
 import * as auth from './authService'
 import { ErrorServicio } from './errores'
 import { repositorio } from './repositorio'
 
+beforeEach(async () => {
+  await darContrasenaACuentasDemo()
+})
+
 describe('authService', () => {
   it('inicia sesión con la cuenta de demostración y la recuerda', async () => {
-    const usuario = await auth.iniciarSesion('ana.garcia@correo.es', CONTRASENA_DEMO, 'propietario')
+    const usuario = await auth.iniciarSesion('ana.garcia@correo.es', CLAVE_PRUEBA, 'propietario')
     expect(usuario.nombre).toBe('Ana García')
     expect(auth.sesionActual()?.id).toBe(usuario.id)
   })
 
   it('rechaza credenciales incorrectas y roles equivocados', async () => {
     await expect(auth.iniciarSesion('ana.garcia@correo.es', 'mal', 'propietario')).rejects.toMatchObject({ codigo: 'CREDENCIALES' })
-    await expect(auth.iniciarSesion('ana.garcia@correo.es', CONTRASENA_DEMO, 'proveedor')).rejects.toMatchObject({ codigo: 'ROL_INCORRECTO' })
+    await expect(auth.iniciarSesion('ana.garcia@correo.es', CLAVE_PRUEBA, 'proveedor')).rejects.toMatchObject({ codigo: 'ROL_INCORRECTO' })
     expect(auth.sesionActual()).toBeNull()
   })
 
   it('cierra la sesión', async () => {
-    await auth.iniciarSesion('agenda@olmo.es', CONTRASENA_DEMO, 'proveedor')
+    await auth.iniciarSesion('agenda@olmo.es', CLAVE_PRUEBA, 'proveedor')
     await auth.cerrarSesion()
     expect(auth.sesionActual()).toBeNull()
   })
@@ -58,8 +62,8 @@ describe('authService: casos adicionales', () => {
   })
 
   it('el error de rol incorrecto nombra el tipo de cuenta real', async () => {
-    await expect(auth.iniciarSesion('agenda@olmo.es', CONTRASENA_DEMO, 'propietario')).rejects.toThrow('Esta cuenta es profesional')
-    await expect(auth.iniciarSesion('ana.garcia@correo.es', CONTRASENA_DEMO, 'proveedor')).rejects.toThrow('Esta cuenta es de propietario')
+    await expect(auth.iniciarSesion('agenda@olmo.es', CLAVE_PRUEBA, 'propietario')).rejects.toThrow('Esta cuenta es profesional')
+    await expect(auth.iniciarSesion('ana.garcia@correo.es', CLAVE_PRUEBA, 'proveedor')).rejects.toThrow('Esta cuenta es de propietario')
   })
 
   it('al registrar un proveedor sin tipo usa clínica y asigna foto según el tipo', async () => {
@@ -76,5 +80,22 @@ describe('authService: casos adicionales', () => {
     await auth.restablecerDemostracion()
     expect(repositorio.usuarios().some((u) => u.correo === 'marta@correo.es')).toBe(false)
     expect(auth.sesionActual()).toBeNull()
+  })
+
+  it('guarda la contraseña cifrada, nunca en claro', async () => {
+    await auth.registrar({ rol: 'propietario', nombre: 'Marta', correo: 'marta@correo.es', contrasena: 'mi-clave-123' })
+    const guardado = localStorage.getItem('petcare:usuarios') ?? ''
+    expect(guardado).not.toContain('mi-clave-123')
+    expect(guardado).toContain('"resumen"')
+    await auth.cerrarSesion()
+    expect((await auth.iniciarSesion('marta@correo.es', 'mi-clave-123', 'propietario')).nombre).toBe('Marta')
+  })
+
+  it('una cuenta de demostración no acepta contraseña: se entra con el acceso de demostración', async () => {
+    localStorage.clear()
+    await expect(auth.iniciarSesion('ana.garcia@correo.es', 'cualquiera', 'propietario')).rejects.toMatchObject({ codigo: 'CREDENCIALES' })
+    expect((await auth.iniciarDemostracion('propietario')).id).toBe('u-ana')
+    expect((await auth.iniciarDemostracion('proveedor')).id).toBe('u-olmo')
+    expect(repositorio.idSesion()).toBe('u-olmo')
   })
 })

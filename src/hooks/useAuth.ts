@@ -20,6 +20,12 @@ export function useAuth() {
     return resultado
   }
 
+  async function iniciarDemostracion(rol: Rol) {
+    const resultado = await ejecutar(() => authService.iniciarDemostracion(rol))
+    if (resultado.ok) setUsuario(resultado.valor)
+    return resultado
+  }
+
   async function cerrarSesion() {
     await authService.cerrarSesion()
     setUsuario(null)
@@ -34,5 +40,5 @@ export function useAuth() {
     setUsuario(null)
   }
 
-  return { usuario, registrar, iniciarSesion, cerrarSesion, recuperarContrasena, restablecerDemostracion }
+  return { usuario, registrar, iniciarSesion, iniciarDemostracion, cerrarSesion, recuperarContrasena, restablecerDemostracion }
 }
