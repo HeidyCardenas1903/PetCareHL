@@ -13,7 +13,10 @@ Docente: Tatiana Lizbeth Cabrera Vargas. Línea de proyecto B.
 - Prototipo en Figma: https://www.figma.com/design/QhTeFKiblhf06GUTGNbjHL/PetCare
 - Tablero Jira (Scrum): https://hvcardenas2005.atlassian.net/jira/software/projects/PC2/boards/1
 
-## Equipo y ramas
+| Integrante | Responsabilidad | Rama |
+|---|---|---|
+| Heidy Viviana Cárdenas Soler | Diseño visual, UI kit, wireframes, prototipos de baja y alta fidelidad, navegación en Figma | `dev-heidy` |
+| Laura Valentina Ñustes Contento | Desarrollo del MVP en React, pruebas de usabilidad y accesibilidad, pruebas unitarias y de componentes, despliegue, documentación y entrega | `dev-laura` |
 
 | Integrante | Rama | Responsabilidad |
 |---|---|---|
