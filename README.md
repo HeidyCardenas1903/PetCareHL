@@ -1,169 +1,77 @@
 # PetCare
 
-Aplicación web para la gestión de servicios de cuidado de mascotas (línea de proyecto B).
+Plataforma web que actúa como **intermediario entre dueños de mascotas y proveedores de servicios**
+(veterinarias, peluquerías y guarderías). El dueño busca por especie, compara y solicita una reserva;
+el proveedor la recibe en su agenda y la confirma o la rechaza con un motivo.
+
 Curso **Análisis y Diseño de Sistemas (ISV22340)** – Corporación Universitaria Iberoamericana.
-Docente: Tatiana Lizbeth Cabrera Vargas.
+Docente: Tatiana Lizbeth Cabrera Vargas. Línea de proyecto B.
 
-> La Actividad 1 (identificación del proyecto) se conserva sin cambios en su repositorio y tablero originales.
-> Este repositorio reúne el trabajo **desde la Entrega 2**.
+## Enlaces
 
-## Equipo
+- Sitio desplegado (Vercel): https://petcare-umber-five.vercel.app/
+- Prototipo en Figma: https://www.figma.com/design/QhTeFKiblhf06GUTGNbjHL/PetCare
+- Tablero Jira (Scrum): https://hvcardenas2005.atlassian.net/jira/software/projects/PC2/boards/1
 
 | Integrante | Responsabilidad | Rama |
 |---|---|---|
 | Heidy Viviana Cárdenas Soler | Diseño visual, UI kit, wireframes, prototipos de baja y alta fidelidad, navegación en Figma | `dev-heidy` |
 | Laura Valentina Ñustes Contento | Desarrollo del MVP en React, pruebas de usabilidad y accesibilidad, pruebas unitarias y de componentes, despliegue, documentación y entrega | `dev-laura` |
 
-## Gestión del proyecto
+| Integrante | Rama | Responsabilidad |
+|---|---|---|
+| Heidy Viviana Cárdenas Soler | `dev-heidy` | Diseño UX/UI, UI kit, prototipos en Figma, landing page, navegación por perfil, estilos y accesibilidad |
+| Laura Valentina Ñustes Contento | `dev-laura` | Arquitectura del front, services y hooks, pruebas automatizadas, pruebas de usabilidad y documentación |
 
-| Sprint | Fechas (2026) | Objetivo | Estado |
-|---|---|---|---|
-| Sprint 0 | 21 sep – 4 oct | Comprender el problema y a los usuarios (empatizar, definir, idear) | Cerrado |
-| Sprint 1 | 5 – 18 oct | UX, planificación, ERS y entrega de la Actividad 1 (5.0/5.0) | Cerrado |
-| Sprint 2 | 19 oct – 1 nov | Arquitectura de información, principios de diseño, layouts y protocolo de pruebas | Cerrado |
-| Sprint 3 | 2 – 15 nov | Entrega 2: prototipo en Figma, UI kit y pruebas de usabilidad | Cerrado |
-| Entrega 3 | — | MVP codificado (HU-01 a HU-08), pruebas y despliegue | Completado |
+`main` reúne el trabajo de las dos ramas mediante *pull requests* y es la rama que se despliega en Vercel.
 
-## Entrega 2: prototipo
+## Tecnología
 
-1. **Arquitectura de la información:** inventario de contenidos, mapa del sitio, rutas por rol y nomenclatura.
-2. **Principios de diseño:** heurísticas de Nielsen, WCAG 2.1 nivel AA, jerarquía visual.
-3. **Layouts genéricos y wireframes:** retícula, puntos de ruptura y doce pantallas (P1–P12) en baja fidelidad.
-4. **UI kit:** paleta con contraste verificado, tipografía, botones, componentes, iconografía y espaciado.
-5. **Prototipo de alta fidelidad:** flujo del propietario y del proveedor, estados de error y carga, versión móvil y navegación enlazada.
-6. **Pruebas de usabilidad y accesibilidad:** tareas T1–T4, poblaciones S1–S4, métricas (éxito, tiempo, errores) y cuestionario SUS.
+- React 19 + TypeScript + Vite, con `react-router-dom` para las rutas.
+- Datos de demostración guardados en `localStorage` (sin backend). Cada service ya es `async`,
+  así que conectar una API solo cambia `src/services/repositorio.ts`.
+- Pruebas: Vitest + Testing Library (unitarias, de componentes y de integración) con cobertura
+  mínima del 85 % por archivo, exigida en `vite.config.ts`.
 
-### Pantallas del prototipo
-
-| Código | Pantalla | Rol | Historia |
-|---|---|---|---|
-| P1 | Inicio público y selección de rol | Ambos | HU-01 |
-| P2 | Registro diferenciado por rol | Ambos | HU-01 |
-| P3 | Inicio de sesión | Ambos | HU-01 |
-| P4 | Catálogo con filtro por especie | Propietario | HU-03 |
-| P5 | Catálogo sin resultados | Propietario | HU-03 |
-| P6 | Ficha de detalle del proveedor | Propietario | HU-04 |
-| P7 | Solicitud de reserva | Propietario | HU-05 |
-| P8 | Solicitud enviada | Propietario | HU-05 |
-| P9 | Mis solicitudes y su estado | Propietario | HU-08 |
-| P10 | Publicación de servicio | Proveedor | HU-02 |
-| P11 | Agenda de solicitudes recibidas | Proveedor | HU-06 |
-| P12 | Confirmar o rechazar una solicitud | Proveedor | HU-07 |
-
-## Entrega 3: MVP
-
-Aplicación de una sola página (SPA) con dos perfiles: **propietario** y **proveedor**.
-
-### Tecnologías
-
-| Área | Herramienta |
-|---|---|
-| Lenguaje | TypeScript |
-| Interfaz | React 19 |
-| Empaquetador | Vite |
-| Rutas | React Router |
-| Tipografía | Poppins (`@fontsource/poppins`) |
-| Pruebas | Vitest + Testing Library (jsdom) |
-| Análisis estático | oxlint |
-| Despliegue | Vercel |
-| Entorno de desarrollo | Visual Studio Code |
-
-> Los datos se guardan en el `localStorage` del navegador (sin servidor ni base de datos).
-> La arquitectura queda lista para conectar un backend: solo cambia la capa de servicios.
-
-### Funcionalidades por historia de usuario
-
-| Historia | Funcionalidad |
-|---|---|
-| HU-01 | Registro, inicio de sesión y recuperación de contraseña por rol |
-| HU-02 | Publicación y edición de servicios (borrador o publicado) |
-| HU-03 | Catálogo de proveedores con filtro por especie |
-| HU-04 | Ficha de detalle del proveedor y sus servicios |
-| HU-05 | Solicitud de reserva (calendario, horario y mascota) |
-| HU-06 | Agenda del proveedor (lista, semanal y confirmadas) |
-| HU-07 | Confirmar o rechazar una solicitud (el rechazo exige motivo) |
-| HU-08 | Seguimiento del estado de las solicitudes del propietario |
-
-### Reglas de negocio
-
-- Una solicitud nace *Pendiente* y no bloquea el horario.
-- Al confirmar, la franja queda bloqueada para todo el proveedor.
-- Al rechazar es obligatorio un motivo y la franja vuelve a quedar libre.
-- Una mascota o un servicio con reservas pendientes o confirmadas no se puede eliminar.
-- Un borrador solo exige nombre; para publicar hacen falta precio, especies, días y horario.
-- Los borradores no aparecen en el catálogo público.
-
-### Arquitectura
+## Estructura
 
 ```text
-COMPONENTE → HOOK → SERVICE → FUENTE DE DATOS (hoy localStorage, mañana HTTP)
+src/
+├── types/        Interfaces del dominio (Usuario, Mascota, Proveedor, Servicio, Reserva)
+├── data/         Datos de demostración
+├── services/     Fuente de datos (localStorage) y reglas de negocio
+├── hooks/        Estado de cada pantalla (cargando, error, datos) y sesión
+├── components/   Componentes por área: auth, catalogo, reservas, propietario, proveedor, layout, comunes
+├── pages/        Pantallas: unen hooks y componentes
+├── styles/       tokens.css (paleta y medidas del UI kit) y app.css
+├── utils/        Fechas, validaciones, cifrado, navegación e iconos
+└── test/         Configuración y utilidades de las pruebas
 ```
 
-```text
-.
-├── doc/                     # Documentación técnica e informe de cobertura
-├── public/img/              # Logo e imágenes de los proveedores
-├── src/
-│   ├── components/          # Componentes por área (auth, catalogo, reservas, proveedor, propietario, comunes, layout)
-│   ├── pages/               # Pantallas que unen hooks con componentes
-│   ├── hooks/               # Estados de carga/error y operaciones (useRecurso, useAuth, useAgenda...)
-│   ├── services/            # Reglas de negocio y acceso a datos (async)
-│   ├── types/               # Interfaces: Usuario, Mascota, Proveedor, Servicio, Reserva
-│   ├── data/                # Datos de demostración
-│   ├── styles/              # tokens.css (paleta del UI kit) y app.css
-│   ├── test/                # Configuración y utilidades de pruebas
-│   ├── App.tsx              # Mapa de rutas (públicas, propietario, proveedor)
-│   └── main.tsx             # Punto de entrada
-├── index.html
-├── vercel.json              # Configuración del despliegue en Vercel
-├── vite.config.ts           # Vite + Vitest + umbrales de cobertura
-└── package.json
-```
+Más detalle de las capas y las reglas de negocio en [`doc/readme.md`](doc/readme.md).
 
-## Cómo ejecutar el proyecto
-
-Requisitos: Node.js 20 o superior.
+## Cómo ejecutarlo
 
 ```bash
-npm install        # instala dependencias
-npm run dev        # servidor de desarrollo (http://localhost:5173)
-npm run build      # compila para producción en dist/
-npm run preview    # sirve la compilación localmente
-npm run lint       # análisis estático
+npm install
+npm run dev            # servidor de desarrollo
+npm run test:run       # pruebas
+npm run test:coverage  # pruebas + informe de cobertura (carpeta coverage/)
+npm run build          # versión de producción en dist/
 ```
 
-### Cuentas de demostración
+## Acceso de demostración
 
-Contraseña de todas: `petcare12345`.
+En «Iniciar sesión» están los botones **Probar como propietaria** y **Probar como proveedor**,
+que entran con datos de ejemplo sin escribir contraseña. Las cuentas que se registran guardan
+la contraseña cifrada (sal + SHA-256), nunca en texto plano.
 
-| Rol | Correo |
-|---|---|
-| Propietario | `ana.garcia@correo.es` |
-| Proveedor | `agenda@olmo.es` |
+## Sprints (Jira)
 
-El pie de página incluye «Restablecer datos de demostración».
-
-## Pruebas
-
-```bash
-npm test                  # modo interactivo
-npm run test:run          # una sola ejecución
-npm run test:coverage     # con informe de cobertura
-```
-
-- **Unitarias:** servicios, hooks y almacenamiento.
-- **De componentes:** formularios, tarjetas, calendario, modales y páginas (Testing Library).
-- **Cobertura:** umbral mínimo de 85 % por archivo; resultado global cercano al 99 % (ver [`doc/informe-cobertura.md`](doc/informe-cobertura.md)).
-- **Usabilidad:** tareas T1–T4 con el prototipo (métricas de éxito, tiempo, errores y SUS).
-
-## Despliegue en Vercel
-
-1. Importar el repositorio en [vercel.com](https://vercel.com) (el *framework preset* se detecta como Vite).
-2. Comando de build: `npm run build`. Carpeta de salida: `dist`.
-3. `vercel.json` redirige todas las rutas a `index.html`, necesario para que React Router funcione al recargar la página o abrir un enlace directo (por ejemplo `/servicios`).
-
-## Flujo de trabajo en Git
-
-- `main`: versión estable y entregable.
-- `dev-heidy` y `dev-laura`: una rama por integrante.
-- Los cambios se integran a `main` mediante Pull Request.
+| Sprint | Fechas (2026) | Objetivo |
+|---|---|---|
+| Sprint 0 | 21 sep – 4 oct | Comprender el problema y a los usuarios |
+| Sprint 1 | 5 – 18 oct | UX, ERS y entrega de la Actividad 1 |
+| Sprint 2 | 19 oct – 1 nov | Arquitectura de información y base del prototipo |
+| Sprint 3 | 2 – 15 nov | Prototipo en Figma, UI kit y pruebas de usabilidad (Entrega 2) |
+| Sprint 4 | 16 nov – 13 dic | MVP codificado, pruebas y despliegue (Actividad 3) |

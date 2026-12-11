@@ -4,8 +4,9 @@
  */
 :root {
   /* Color */
---color-primario: #427e5b; 
---color-primario-hover: #356a4a; 
+  --color-primario: #427e5b; /* verde accesible: 4,81:1 con texto blanco (WCAG AA). El #5da47d del kit no llegaba a 4,5:1 */
+  --color-primario-hover: #36694b;
+  --color-primario-claro: #5da47d; /* verde original del UI kit: solo decorativo, nunca bajo texto */
   --color-primario-suave: #e6f2ec;
   --color-acento: #b29fda; /* lila: marcos y detalles */
   --color-acento-suave: #e6e0f7;

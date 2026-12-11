@@ -37,10 +37,19 @@ cambiar el estado de una reserva → PATCH, eliminar → DELETE. Hooks y compone
 
 ## Cuentas de demostración
 
-Contraseña de todas: `petcare12345`.
+Las cuentas de ejemplo **no tienen contraseña**. En «Iniciar sesión» está el bloque
+«Acceso de demostración» con dos botones: «Probar como propietaria» (Ana García, mascotas
+Luna y Milo) y «Probar como proveedor» (Clínica Olmo, con 3 solicitudes pendientes).
 
-- Propietaria: `ana.garcia@correo.es` (mascotas Luna y Milo).
-- Proveedor: `agenda@olmo.es` (Clínica Olmo, con 3 solicitudes pendientes).
-- Otros: `hola@mimo.es`, `hola@elpatio.es`, `consulta@nidoanimal.es`.
+Las cuentas nuevas que se registran sí tienen contraseña, pero nunca se guarda en claro:
+se guarda una sal aleatoria y el resumen SHA-256 (`src/utils/cifrado.ts`). Si el navegador
+tenía datos de una versión anterior con contraseñas en claro, se borran al abrir la app.
 
-El pie de página tiene «Restablecer datos de demostración».
+El menú lateral (con sesión) y el pie de la landing tienen «Restablecer datos de demostración».
+
+## Navegación
+
+- **Landing (`/`)**: barra pública con las secciones Conoce PetCare, Servicios, Cómo funciona,
+  Para proveedores y Ayuda (enlaces a cada bloque de la página) y el botón «Iniciar sesión».
+- **Con sesión**: menú lateral propio de cada perfil (iconos + texto, avatar con iniciales y
+  «Salir»). En el celular se convierte en barra superior y barra inferior de pestañas.

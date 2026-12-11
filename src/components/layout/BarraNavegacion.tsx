@@ -1,41 +1,19 @@
-import { Link, NavLink } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import type { Usuario } from '../../types/usuario'
-
-interface Enlace {
-  a: string
-  texto: string
-  fin?: boolean
-}
-
-const PUBLICO: Enlace[] = [
-  { a: '/', texto: 'Conoce PetCare', fin: true },
-  { a: '/servicios', texto: 'Servicios' },
-  { a: '/como-funciona', texto: 'Cómo funciona' },
-  { a: '/registro?rol=proveedor', texto: 'Para proveedores' },
-  { a: '/ayuda', texto: 'Ayuda' },
-]
-const PROPIETARIO: Enlace[] = [
-  { a: '/servicios', texto: 'Servicios' },
-  { a: '/propietario/solicitudes', texto: 'Mis solicitudes' },
-  { a: '/propietario/mascotas', texto: 'Mis mascotas' },
-  { a: '/ayuda', texto: 'Ayuda' },
-  { a: '/propietario/cuenta', texto: 'Mi cuenta' },
-]
-const PROVEEDOR: Enlace[] = [
-  { a: '/proveedor/agenda', texto: 'Mi agenda' },
-  { a: '/proveedor/catalogo', texto: 'Mi catálogo' },
-  { a: '/proveedor/perfil', texto: 'Mi perfil' },
-  { a: '/ayuda', texto: 'Ayuda' },
-  { a: '/servicios', texto: 'Vista propietario' },
-]
+import { SECCIONES_LANDING } from '../../utils/navegacion'
+import { rutaInicio } from '../../utils/rutas'
 
 interface BarraNavegacionProps {
   usuario: Usuario | null
 }
 
-/** Menú principal: cambia según el rol de la sesión. */
+/** Barra pública: solo aparece en la landing y en las pantallas sin sesión. */
 export function BarraNavegacion({ usuario }: BarraNavegacionProps) {
-  const enlaces = usuario === null ? PUBLICO : usuario.rol === 'propietario' ? PROPIETARIO : PROVEEDOR
+  const { pathname, hash } = useLocation()
+  const [abierto, setAbierto] = useState(false)
+  const activa = pathname === '/' ? hash.slice(1) || 'conoce' : null
+
   return (
     <header className="barra">
       <div className="barra__interior">
@@ -43,27 +21,39 @@ export function BarraNavegacion({ usuario }: BarraNavegacionProps) {
           <img src="/img/logo-icono.png" alt="" />
           PetCare
         </Link>
-        <nav aria-label="Principal">
+        <button
+          type="button"
+          className="barra__alternar"
+          aria-expanded={abierto}
+          aria-controls="menu-publico"
+          onClick={() => setAbierto(!abierto)}
+        >
+          {abierto ? 'Cerrar menú' : 'Menú'}
+        </button>
+        <nav id="menu-publico" aria-label="Principal" className={abierto ? 'barra__nav barra__nav--abierta' : 'barra__nav'}>
           <ul className="barra__menu">
-            {enlaces.map((e) => (
-              <li key={e.a}>
-                <NavLink to={e.a} end={e.fin} className="barra__enlace">
-                  {e.texto}
-                </NavLink>
+            {SECCIONES_LANDING.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to={{ pathname: '/', hash: `#${s.id}` }}
+                  className="barra__enlace"
+                  aria-current={activa === s.id ? 'location' : undefined}
+                  onClick={() => setAbierto(false)}
+                >
+                  {s.texto}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="barra__acciones">
-          {usuario === null && (
+          {usuario === null ? (
             <Link to="/login" className="boton boton--primario">
               Iniciar sesión
             </Link>
-          )}
-          {usuario?.rol === 'propietario' && <span className="barra__usuario">{usuario.nombre}</span>}
-          {usuario?.rol === 'proveedor' && (
-            <Link to="/proveedor/catalogo/nuevo" className="boton boton--primario">
-              Publicar servicio
+          ) : (
+            <Link to={rutaInicio(usuario)} className="boton boton--primario">
+              Ir a mi panel
             </Link>
           )}
         </div>
