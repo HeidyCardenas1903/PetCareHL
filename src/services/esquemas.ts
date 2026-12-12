@@ -14,7 +14,8 @@ const esEspecie = (x: unknown) => ESPECIES.includes(x as Mascota['especie'])
 // Guardias de tipo: comprueban que lo leído de localStorage tenga la forma esperada.
 
 export function esUsuario(x: unknown): x is Usuario {
-  return esObjeto(x) && esTexto(x.id) && (x.rol === 'propietario' || x.rol === 'proveedor') && esTexto(x.nombre) && esTexto(x.correo) && esTexto(x.contrasena)
+  return esObjeto(x) && esTexto(x.id) && (x.rol === 'propietario' || x.rol === 'proveedor') && esTexto(x.nombre) && esTexto(x.correo) &&
+    x.contrasena === undefined && (x.credencial === undefined || (esObjeto(x.credencial) && esTexto(x.credencial.sal) && esTexto(x.credencial.resumen)))
 }
 
 export function esMascota(x: unknown): x is Mascota {

@@ -1,13 +1,13 @@
 # Informe de cobertura (Vitest + v8)
 
-Comando: `npm run test:run -- --coverage`
+Comando: `npm run test:coverage` · 47 archivos de prueba · 327 pruebas, todas en verde.
 
 | Métrica | Global | Cubiertos/Total |
 |---|---|---|
-| Statements | 98.61% | 1065/1080 |
-| Branches | 96.92% | 725/748 |
-| Functions | 99.49% | 391/393 |
-| Lines | 99.54% | 869/873 |
+| Statements | 98.69% | 1133/1148 |
+| Branches | 97.06% | 761/784 |
+| Functions | 99.52% | 422/424 |
+| Lines | 99.56% | 926/930 |
 
 Umbral exigido en `vite.config.ts`: 85% en cada métrica, global y **por archivo** (`perFile: true`).
 
@@ -34,6 +34,7 @@ Umbral exigido en `vite.config.ts`: 85% en cada métrica, global y **por archivo
 | `src/components/comunes/SelectorRol.tsx` | 100% | 100% | 100% | 100% |
 | `src/components/layout/BarraNavegacion.tsx` | 100% | 100% | 100% | 100% |
 | `src/components/layout/Diseno.tsx` | 100% | 100% | 100% | 100% |
+| `src/components/layout/MenuLateral.tsx` | 100% | 100% | 100% | 100% |
 | `src/components/layout/PiePagina.tsx` | 100% | 100% | 100% | 100% |
 | `src/components/layout/RutaProtegida.tsx` | 100% | 100% | 100% | 100% |
 | `src/components/propietario/FormularioMascota.tsx` | 95.23% | 90.9% | 100% | 100% |
@@ -105,8 +106,11 @@ Umbral exigido en `vite.config.ts`: 85% en cada métrica, global y **por archivo
 | `src/types/reserva.ts` | 100% | 100% | 100% | 100% |
 | `src/types/servicio.ts` | 100% | 100% | 100% | 100% |
 | `src/types/usuario.ts` | 100% | 100% | 100% | 100% |
+| `src/utils/cifrado.ts` | 100% | 100% | 100% | 100% |
 | `src/utils/fechas.ts` | 92.42% | 85% | 95.65% | 96.22% |
 | `src/utils/formato.ts` | 100% | 100% | 100% | 100% |
+| `src/utils/iconos.tsx` | 100% | 100% | 100% | 100% |
+| `src/utils/navegacion.ts` | 100% | 100% | 100% | 100% |
 | `src/utils/rutas.ts` | 100% | 100% | 100% | 100% |
 | `src/utils/validaciones.ts` | 100% | 100% | 100% | 100% |
 | `src/utils/validacionesDominio.ts` | 91.66% | 91.89% | 100% | 100% |

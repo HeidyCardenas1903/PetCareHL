@@ -1,12 +1,18 @@
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useSesion } from '../../hooks/useSesion'
 import { BarraNavegacion } from './BarraNavegacion'
+import { MenuLateral } from './MenuLateral'
 import { PiePagina } from './PiePagina'
 
-/** Marco común de todas las pantallas: barra, contenido y pie. */
+/**
+ * Marco de todas las pantallas.
+ * - Sin sesión (y siempre en la landing): barra pública con las secciones de promoción.
+ * - Con sesión: menú lateral propio de cada perfil, como una aplicación.
+ */
 export function Diseno() {
-  const { usuario, restablecerDemostracion } = useSesion()
+  const { usuario, cerrarSesion, restablecerDemostracion } = useSesion()
   const navegar = useNavigate()
+  const { pathname } = useLocation()
 
   async function restablecer() {
     if (!window.confirm('¿Borrar tus cambios y volver a los datos de demostración?')) return
@@ -14,13 +20,29 @@ export function Diseno() {
     await restablecerDemostracion()
   }
 
+  async function salir() {
+    navegar('/')
+    await cerrarSesion()
+  }
+
+  if (usuario !== null && pathname !== '/') {
+    return (
+      <div className="app-privada">
+        <MenuLateral usuario={usuario} onSalir={() => void salir()} onRestablecer={() => void restablecer()} />
+        <main className="contenido app-privada__contenido">
+          <Outlet />
+        </main>
+      </div>
+    )
+  }
+
   return (
     <div className="aplicacion">
       <BarraNavegacion usuario={usuario} />
-      <main className="contenido">
+      <main className={pathname === '/' ? 'contenido contenido--landing' : 'contenido'}>
         <Outlet />
       </main>
-      <PiePagina onRestablecer={restablecer} />
+      <PiePagina onRestablecer={() => void restablecer()} />
     </div>
   )
 }

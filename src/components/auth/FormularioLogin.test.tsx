@@ -19,9 +19,9 @@ describe('FormularioLogin', () => {
     renderConRouter(<FormularioLogin onIniciar={onIniciar} />)
     await userEvent.click(screen.getByRole('button', { name: 'Soy Proveedor' }))
     await userEvent.type(screen.getByLabelText('Correo'), 'agenda@olmo.es')
-    await userEvent.type(screen.getByLabelText('Contraseña'), 'petcare12345')
+    await userEvent.type(screen.getByLabelText('Contraseña'), 'clave-solo-pruebas')
     await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
-    expect(onIniciar).toHaveBeenCalledWith('agenda@olmo.es', 'petcare12345', 'proveedor')
+    expect(onIniciar).toHaveBeenCalledWith('agenda@olmo.es', 'clave-solo-pruebas', 'proveedor')
   })
 
   it('muestra el error devuelto por el servicio', async () => {

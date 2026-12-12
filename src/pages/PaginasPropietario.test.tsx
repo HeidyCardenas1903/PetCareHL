@@ -13,7 +13,7 @@ describe('PerfilPropietarioPage', () => {
     expect(screen.getByText('ana.garcia@correo.es')).toBeInTheDocument()
     expect(await screen.findByText(/Luna Perro \/ Milo Gato/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
-    expect(await screen.findByRole('heading', { name: 'Elige cómo continuar' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /El punto de encuentro/ })).toBeInTheDocument()
   })
 
   it('sin mascotas lo indica', async () => {
@@ -29,10 +29,10 @@ describe('CuentaPage (propietario)', () => {
     iniciarSesionDemo('u-ana')
     renderApp('/propietario/cuenta')
     expect(screen.getByRole('heading', { name: 'Mi cuenta' })).toBeInTheDocument()
-    expect(screen.getByText('Propietario')).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByText('Propietario')).toBeInTheDocument()
     expect(within(screen.getByRole('main')).getByRole('link', { name: 'Mis solicitudes' })).toHaveAttribute('href', '/propietario/solicitudes')
     expect(screen.getByRole('link', { name: 'Ver mis mascotas' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Buscar servicios' })).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'Buscar servicios' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Mi agenda' })).not.toBeInTheDocument()
   })
 
@@ -40,7 +40,7 @@ describe('CuentaPage (propietario)', () => {
     iniciarSesionDemo('u-ana')
     renderApp('/propietario/cuenta')
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
-    expect(await screen.findByRole('heading', { name: 'Elige cómo continuar' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /El punto de encuentro/ })).toBeInTheDocument()
     expect(localStorage.getItem('petcare:sesion')).toBeNull()
   })
 })

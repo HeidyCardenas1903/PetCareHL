@@ -7,9 +7,15 @@ export interface Usuario {
   rol: Rol
   nombre: string
   correo: string
-  /** Solo demostración: en un backend real nunca se guarda la contraseña en claro. */
-  contrasena: string
+  /** Sal y resumen de la contraseña. Las cuentas de demostración no tienen: entran con el acceso de demostración. */
+  credencial?: Credencial
   proveedorId?: string
+}
+
+/** La contraseña nunca se guarda: solo una sal aleatoria y su resumen SHA-256. */
+export interface Credencial {
+  sal: string
+  resumen: string
 }
 
 /** Datos del formulario de registro (propietario o proveedor). */

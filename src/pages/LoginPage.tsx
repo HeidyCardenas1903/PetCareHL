@@ -1,12 +1,15 @@
+import { useState } from 'react'
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { FormularioLogin } from '../components/auth/FormularioLogin'
 import { PanelAuth } from '../components/auth/PanelAuth'
+import { Mensaje } from '../components/comunes/Mensaje'
 import { useSesion } from '../hooks/useSesion'
 import type { Rol } from '../types/usuario'
 import { rutaInicio } from '../utils/rutas'
 
 export function LoginPage() {
-  const { usuario, iniciarSesion } = useSesion()
+  const { usuario, iniciarSesion, iniciarDemostracion } = useSesion()
+  const [errorDemo, setErrorDemo] = useState<string | null>(null)
   const navegar = useNavigate()
   const ubicacion = useLocation()
   const [params] = useSearchParams()
@@ -25,6 +28,12 @@ export function LoginPage() {
     return resultado
   }
 
+  async function entrarDemostracion(rolDemo: Rol) {
+    const resultado = await iniciarDemostracion(rolDemo)
+    if (resultado.ok) navegar(rutaInicio(resultado.valor), { replace: true })
+    else setErrorDemo(resultado.error)
+  }
+
   return (
     <div className="auth">
       <div className="auth__formulario">
@@ -33,8 +42,20 @@ export function LoginPage() {
           <h1>Qué bueno verte de nuevo</h1>
           <p className="texto-suave">Accede a tus mascotas, servicios y próximas reservas, o a tu catálogo profesional.</p>
         </div>
+        <section className="tarjeta demostracion" aria-labelledby="titulo-demostracion">
+          <h2 id="titulo-demostracion">Acceso de demostración</h2>
+          <p className="texto-suave">Explora PetCare con datos de ejemplo, sin escribir ninguna contraseña.</p>
+          {errorDemo && <Mensaje tipo="error">{errorDemo}</Mensaje>}
+          <div className="enlaces-formulario">
+            <button type="button" className="boton boton--secundario boton--pequeno" onClick={() => void entrarDemostracion('propietario')}>
+              Probar como propietaria
+            </button>
+            <button type="button" className="boton boton--secundario boton--pequeno" onClick={() => void entrarDemostracion('proveedor')}>
+              Probar como proveedor
+            </button>
+          </div>
+        </section>
         <FormularioLogin key={rol} rolInicial={rol} onIniciar={enviar} />
-        <p className="texto-suave">Cuentas de demostración: ana.garcia@correo.es (propietaria) y agenda@olmo.es (proveedor). Contraseña: petcare12345.</p>
       </div>
       <PanelAuth titulo="Más tiempo juntos. Menos preocupaciones." texto="Organiza los cuidados de tu mascota, revisa tus solicitudes y encuentra su próxima visita." textoBoton="Conocer servicios" a="/servicios" />
     </div>

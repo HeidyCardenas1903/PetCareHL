@@ -38,3 +38,12 @@ describe('almacenamiento (localStorage)', () => {
     expect(repositorio.mascotas().length).toBeGreaterThan(0)
   })
 })
+
+describe('datos antiguos con contraseñas en claro', () => {
+  it('se borran del navegador al leer los usuarios', () => {
+    localStorage.setItem(CLAVES.usuarios, JSON.stringify([{ id: 'x', rol: 'propietario', nombre: 'X', correo: 'x@x.es', contrasena: 'en-claro' }]))
+    const usuarios = repositorio.usuarios()
+    expect(usuarios.some((u) => u.id === 'x')).toBe(false)
+    expect(localStorage.getItem(CLAVES.usuarios)).toBeNull()
+  })
+})

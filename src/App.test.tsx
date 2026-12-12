@@ -1,21 +1,21 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { CONTRASENA_DEMO } from './data/usuariosIniciales'
-import { diaLaborableFuturo, iniciarSesionDemo, renderApp } from './test/utilidades'
+import { diaLaborableFuturo, iniciarSesionDemo, renderApp, CLAVE_PRUEBA, darContrasenaACuentasDemo } from './test/utilidades'
 import { formatearFechaLarga } from './utils/fechas'
 
 async function entrar(correo: string, rol: 'Propietario' | 'Proveedor') {
+  await darContrasenaACuentasDemo()
   await userEvent.click(screen.getByRole('button', { name: `Soy ${rol}` }))
   await userEvent.type(screen.getByLabelText('Correo'), correo)
-  await userEvent.type(screen.getByLabelText('Contraseña'), CONTRASENA_DEMO)
+  await userEvent.type(screen.getByLabelText('Contraseña'), CLAVE_PRUEBA)
   await userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
 }
 
 describe('App: navegación y acceso por rol', () => {
   it('la pantalla de inicio ofrece los accesos', () => {
     renderApp('/')
-    expect(screen.getByRole('heading', { name: 'Elige cómo continuar' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /El punto de encuentro/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Acceso profesional' })).toHaveAttribute('href', '/login?rol=proveedor')
   })
 
@@ -49,7 +49,7 @@ describe('App: navegación y acceso por rol', () => {
     await entrar('ana.garcia@correo.es', 'Propietario')
     expect(await screen.findByRole('heading', { name: 'Perfil de propietario' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }))
-    expect(await screen.findByRole('heading', { name: 'Elige cómo continuar' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /El punto de encuentro/ })).toBeInTheDocument()
     expect(localStorage.getItem('petcare:sesion')).toBeNull()
   })
 
