@@ -59,6 +59,20 @@ npm run test:run       # pruebas
 npm run test:coverage  # pruebas + informe de cobertura (carpeta coverage/)
 npm run build          # versión de producción en dist/
 ```
+## Despliegue en Vercel
+ 
+1. Importar el repositorio en [vercel.com](https://vercel.com) (el *framework preset* se detecta como Vite).
+2. Comando de build: `npm run build`. Carpeta de salida: `dist`.
+3. `vercel.json` redirige todas las rutas a `index.html`, necesario para que React Router funcione al recargar la página o abrir un enlace directo (por ejemplo `/servicios`).
+   
+## Pruebas
+ 
+```bash
+npm test                  # modo interactivo
+npm run test:run          # una sola ejecución
+npm run test:coverage     # con informe de cobertura
+ 
+El pie de página incluye «Restablecer datos de demostración».
 
 ## Acceso de demostración
 
